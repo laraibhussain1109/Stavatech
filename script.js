@@ -179,3 +179,33 @@ document.querySelector("#loginForm")?.addEventListener("submit", (event) => {
   event.preventDefault();
   showToast("Secure account access is not connected yet. No credentials were submitted.");
 });
+
+
+// Services & Products dropdown
+
+document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+
+    toggle.addEventListener('click', function(event) {
+
+        if (window.innerWidth <= 768) {
+            event.preventDefault();
+
+            const parent = this.closest('.nav-dropdown');
+            const isOpen = parent.classList.contains('open');
+
+            document.querySelectorAll('.nav-dropdown.open')
+                .forEach(item => {
+                    item.classList.remove('open');
+                    item.querySelector('.dropdown-toggle')
+                        .setAttribute('aria-expanded', 'false');
+                });
+
+            if (!isOpen) {
+                parent.classList.add('open');
+                this.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+    });
+
+});
